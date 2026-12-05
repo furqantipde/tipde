@@ -23,16 +23,16 @@ export default function About() {
           <Card className="p-6">
             <ShieldIcon className="mb-4 text-brand-500" />
             <h2 className="font-semibold">Private by design</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Your input is not sent to a server, analytics or ads. Preferences stay in your browser.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Tool input is never uploaded to a server. Analytics and ad scripts load only after you consent, and preferences stay in your browser.</p>
           </Card>
         </div>
 
         <h2 className="mt-12 text-xl font-bold">What we are building</h2>
         <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-300">
-          Tipde launched with ten working tools covering JSON, HTML, CSS, JavaScript, encoding, generators and text utilities. The long-term goal is a trusted collection of 50–100+ free developer utilities, each with its own documentation and search-friendly page.
+          Tipde offers 19 working tools covering JSON, HTML, CSS, JavaScript, encoding, generators, document conversion and text utilities. The long-term goal is a trusted collection of 50–100+ free developer utilities, each with its own documentation and search-friendly page.
         </p>
         <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-          The platform is free to use. Advertising may be introduced later to support hosting and development, but it will never block or interrupt the tools.
+          The platform is free to use. Advertising is optional and loads only after you accept non-essential cookies, so it never blocks or interrupts the tools.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">
