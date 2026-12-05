@@ -39,6 +39,19 @@ const staticPages = {
   disclaimer: legalPages.disclaimer,
 }
 
+export const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Tipde',
+  url: `${site.url}/`,
+  description: 'Tipde is an online technology platform providing free developer tools and digital utilities.',
+  logo: `${site.url}/tipde-logo.png`,
+  sameAs: [
+    'https://www.youtube.com/@Furqantipde',
+    'https://x.com/tipdeofficial',
+  ],
+}
+
 export function normalizePath(pathname = '/') {
   if (!pathname || pathname === '/') return '/'
   return `${pathname.replace(/\/+$/, '')}/`
@@ -54,19 +67,22 @@ export function getRouteMeta(pathname = '/') {
       description: page.description,
       path,
       type: 'website',
-      ld: path === '/' ? {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Tipde Tool Hub Free',
-        alternateName: site.name,
-        url: site.url,
-        description: site.description,
-        potentialAction: {
-          '@type': 'SearchAction',
-          target: `${site.url}/tools/?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
+      ld: path === '/' ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Tipde Tool Hub Free',
+          alternateName: site.name,
+          url: site.url,
+          description: site.description,
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${site.url}/tools/?q={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
         },
-      } : undefined,
+        organizationSchema,
+      ] : undefined,
     }
   }
 
@@ -188,7 +204,10 @@ export function renderMetaTags(meta) {
     )
     tags.push(`<script async src="https://www.googletagmanager.com/gtm.js?id=${escapeHtml(gaId)}"></script>`)
   }
-  if (meta.ld) tags.push(`<script type="application/ld+json">${JSON.stringify(meta.ld).replace(/</g, '\\u003c')}</script>`)
+  const ldItems = Array.isArray(meta.ld) ? meta.ld : meta.ld ? [meta.ld] : []
+  ldItems.forEach((item) => {
+    tags.push(`<script type="application/ld+json" data-seo-ld>${JSON.stringify(item).replace(/</g, '\\u003c')}</script>`)
+  })
   return tags.join('\n    ')
 }
 

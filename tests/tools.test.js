@@ -280,6 +280,35 @@ describe('Head scripts', () => {
   })
 })
 
+describe('Organization schema', () => {
+  it('identifies Tipde as an organization with its logo and social profiles', () => {
+    const org = getRouteMeta('/').ld.find((item) => item['@type'] === 'Organization')
+    expect(org).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Tipde',
+      url: 'https://tipde.online/',
+      description: 'Tipde is an online technology platform providing free developer tools and digital utilities.',
+      logo: 'https://tipde.online/tipde-logo.png',
+      sameAs: ['https://www.youtube.com/@Furqantipde', 'https://x.com/tipdeofficial'],
+    })
+  })
+
+  it('renders separate website and organization JSON-LD scripts on the homepage', () => {
+    const head = renderMetaTags(getRouteMeta('/'))
+    const scripts = head.match(/<script type="application\/ld\+json" data-seo-ld>/g) || []
+    expect(scripts).toHaveLength(2)
+    expect(head).toContain('"@type":"WebSite"')
+    expect(head).toContain('"@type":"Organization"')
+  })
+
+  it('ships the referenced logo asset', () => {
+    const logo = new URL('../public/tipde-logo.png', import.meta.url)
+    expect(fs.existsSync(logo)).toBe(true)
+    expect(fs.statSync(logo).size).toBeGreaterThan(0)
+  })
+})
+
 describe('Advertising', () => {
   it('configures the Monetag zones and scripts', () => {
     expect(site.monetagZone).toBe('316799')

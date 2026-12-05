@@ -44,6 +44,16 @@ export default function SEO({ title, description, type }) {
     }
     canonical.setAttribute('href', url)
 
+    document.head.querySelectorAll('script[data-seo-ld]').forEach((node) => node.remove())
+    const ldItems = Array.isArray(meta.ld) ? meta.ld : meta.ld ? [meta.ld] : []
+    ldItems.forEach((item) => {
+      const script = document.createElement('script')
+      script.type = 'application/ld+json'
+      script.setAttribute('data-seo-ld', '')
+      script.textContent = JSON.stringify(item)
+      document.head.appendChild(script)
+    })
+
     document.documentElement.lang = 'en'
   }, [location.pathname, title, description, type])
 
